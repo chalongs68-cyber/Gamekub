@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamekub - จักรวาลเกมของคุณ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700&family=Chakra+Petch:wght@700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1110;
+      --panel: #171d1b;
+      --lime: #c8ff3d;
+      --orange: #ff7a29;
+      --teal: #2ee6c5;
+      --text: #f5f7ef;
+      --muted: #a3ada6;
+      --line: #ffffff1c
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Kanit, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.7
+    }
+
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1
+    }
+
+    #bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0;
+      background: linear-gradient(90deg, var(--lime), var(--orange));
+      z-index: 40
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0d1110dd;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding: 45px 22px
+    }
+
+    .nav {
+      padding-top: 14px;
+      padding-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px
+    }
+
+    .logo {
+      font: 700 28px 'Chakra Petch';
+      color: var(--lime)
+    }
+
+    .logo b {
+      color: var(--orange)
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      white-space: nowrap
+    }
+
+    a {
+      color: var(--muted);
+      text-decoration: none
+    }
+
+    a:hover {
+      color: var(--lime)
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: var(--text)
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 10px 20px;
+      transition: .3s
+    }
+
+    .btn:hover {
+      border-color: var(--lime);
+      transform: translateY(-3px)
+    }
+
+    .primary {
+      background: var(--lime);
+      color: #101400;
+      font-weight: 700;
+      border: 0
+    }
+
+    .primary:hover {
+      box-shadow: 0 10px 30px #c8ff3d55
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      min-height: 560px
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.2;
+      margin-bottom: 16px
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 16px
+    }
+
+    .grad {
+      background: linear-gradient(90deg, var(--lime), var(--teal), var(--orange), var(--lime));
+      background-size: 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 22px 0
+    }
+
+    .stats {
+      display: flex;
+      gap: 36px
+    }
+
+    .stats strong {
+      display: block;
+      font: 700 30px 'Chakra Petch';
+      color: var(--orange)
+    }
+
+    .art {
+      height: 380px;
+      display: grid;
+      place-items: center
+    }
+
+    .art>* {
+      grid-area: 1/1
+    }
+
+    .disc {
+      width: 260px;
+      height: 260px;
+      border-radius: 40% 60% 55% 45%;
+      background: linear-gradient(135deg, var(--lime), var(--teal) 50%, var(--orange));
+      animation: morph 8s ease-in-out infinite
+    }
+
+    .orbit {
+      width: 350px;
+      height: 350px;
+      border: 2px dashed var(--line);
+      border-radius: 50%;
+      animation: spin 18s linear infinite;
+      position: relative
+    }
+
+    .orbit i {
+      position: absolute;
+      font-size: 34px;
+      font-style: normal
+    }
+
+    .orbit i:nth-child(1) {
+      top: -20px;
+      left: 45%
+    }
+
+    .orbit i:nth-child(2) {
+      bottom: 20px;
+      left: 10px
+    }
+
+    .orbit i:nth-child(3) {
+      bottom: 20px;
+      right: 10px
+    }
+
+    .core {
+      font-size: 120px;
+      animation: float 3s ease-in-out infinite
+    }
+
+    .marquee {
+      overflow: hidden;
+      background: var(--orange);
+      color: #190a00;
+      font-weight: 700;
+      white-space: nowrap;
+      transform: rotate(-1deg)
+    }
+
+    .marquee div {
+      display: inline-block;
+      padding: 10px;
+      animation: move 25s linear infinite
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform .2s, border-color .3s
+    }
+
+    .card:hover {
+      border-color: var(--lime);
+      box-shadow: 0 20px 40px #0009
+    }
+
+    .cover {
+      height: 200px;
+      display: grid;
+      place-items: center;
+      font-size: 85px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s
+    }
+
+    .card:hover img {
+      transform: scale(1.12)
+    }
+
+    .cover em {
+      display: inline-block;
+      font-style: normal;
+      animation: float 3s ease-in-out infinite
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #000b;
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 12px;
+      z-index: 1
+    }
+
+    .heart {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: #000b;
+      z-index: 1;
+      font-size: 18px
+    }
+
+    .heart.saved {
+      color: var(--orange);
+      animation: pop .4s
+    }
+
+    .pad {
+      padding: 18px
+    }
+
+    .muted,
+    .pad p {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px
+    }
+
+    input,
+    select {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px
+    }
+
+    input {
+      flex: 1;
+      min-width: 200px
+    }
+
+    .filter.active {
+      background: var(--lime);
+      color: #101400
+    }
+
+    .rank {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: .3s;
+      width: 100%;
+      border: 0;
+      text-align: left
+    }
+
+    .rank:hover {
+      transform: translateX(12px)
+    }
+
+    .rank b {
+      font: 700 26px 'Chakra Petch';
+      color: var(--lime);
+      width: 34px
+    }
+
+    .rank span:last-child {
+      margin-left: auto;
+      color: var(--orange)
+    }
+
+    details {
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 10px
+    }
+
+    summary {
+      cursor: pointer
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000c;
+      z-index: 50;
+      place-items: center;
+      padding: 18px
+    }
+
+    .modal.open {
+      display: grid
+    }
+
+    .box {
+      width: 100%;
+      max-width: 470px;
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--panel);
+      border: 1px solid var(--lime);
+      border-radius: 20px;
+      animation: pop .35s
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: .8s
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding: 30px
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 300%
+      }
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes morph {
+      50% {
+        border-radius: 60% 40% 35% 65%;
+        transform: rotate(25deg)
+      }
+    }
+
+    @keyframes move {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    @keyframes pop {
+      50% {
+        transform: scale(1.15)
+      }
+    }
+
+    @media(max-width:750px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+
+      .nav {
+        flex-wrap: wrap
+      }
+
+      .art {
+        transform: scale(.8)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="fx"></canvas>
+  <div id="bar"></div>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">Game<b>kub</b></div>
+      <nav><a href="#home">หน้าแรก</a><a href="#games">เกมทั้งหมด</a><a href="#top">ไทม์ไลน์</a><a
+          href="#refs">อ้างอิง</a><a href="#faq">คำถาม</a></nav>
+      <button class="btn" id="favBtn" onclick="showFavorites()"></button>
+    </div>
+  </header>
+
+  <section class="wrap hero" id="home">
+    <div>
+      <h1>เลเวลอัปความสนุก<br><span class="grad">ไปกับ Gamekub</span></h1>
+      <p class="muted">ค้นหาเกมที่ใช่ เก็บเข้ารายการโปรด และให้เราช่วยสุ่มเมื่อเลือกไม่ถูก</p>
+      <div class="row"><a class="btn primary" href="#games">สำรวจเกม</a><button class="btn" onclick="randomGame()">🎲
+          สุ่มเกมให้ฉัน</button></div>
+      <div class="stats">
+        <div><strong data-n="9">0</strong>เกมแนะนำ</div>
+        <div><strong data-n="4">0</strong>หมวดหมู่</div>
+        <div><strong data-n="24">0</strong>ชั่วโมงที่เปิด</div>
+      </div>
+    </div>
+    <div class="art">
+      <div class="orbit"><i>⚔️</i><i>🏆</i><i>👾</i></div>
+      <div class="disc"></div>
+      <div class="core">🎮</div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div id="ticker"></div>
+  </div>
+
+  <section class="wrap reveal" id="games">
+    <h2>สำรวจเกมทั้งหมด</h2>
+    <div class="row" id="filters"></div>
+    <div class="row"><input id="search" placeholder="ค้นหาชื่อเกม..." oninput="render()"><select id="sort"
+        onchange="render()">
+        <option value="new">ใหม่ล่าสุด</option>
+        <option value="old">เก่าที่สุด</option>
+        <option value="name">ชื่อ A-Z</option>
+      </select></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap reveal" id="top">
+    <h2>ไทม์ไลน์ปีที่วางจำหน่าย</h2>
+    <div id="ranks"></div>
+  </section>
+
+  <section class="wrap reveal" id="refs">
+    <h2>แหล่งอ้างอิงและผู้จัดทำ</h2>
+    <div class="card pad">
+      <h3>เว็บไซต์ทางการของเกม (ตรวจสอบข้อมูลเมื่อ 25 ธันวาคม 2569)</h3>
+      <ul style="margin-left:18px;overflow-wrap:anywhere">
+        <li><a href="https://www.eldenring.com/" target="_blank" rel="noopener">Elden Ring:
+            https://www.eldenring.com/</a></li>
+        <li><a href="https://www.supergiantgames.com/games/hades/" target="_blank" rel="noopener">Hades:
+            https://www.supergiantgames.com/games/hades/</a></li>
+        <li><a href="https://teamcherry.com.au/" target="_blank" rel="noopener">Hollow Knight:
+            https://teamcherry.com.au/</a></li>
+        <li><a href="https://www.minecraft.net/" target="_blank" rel="noopener">Minecraft:
+            https://www.minecraft.net/</a></li>
+        <li><a href="https://zelda.com/" target="_blank" rel="noopener">Zelda: Tears of the Kingdom:
+            https://zelda.com/</a></li>
+        <li><a href="https://forza.net/" target="_blank" rel="noopener">Forza Horizon 5: https://forza.net/</a></li>
+        <li><a href="https://www.nintendo.com/us/store/products/mario-kart-8-deluxe-switch/" target="_blank"
+            rel="noopener">Mario Kart 8 Deluxe:
+            https://www.nintendo.com/us/store/products/mario-kart-8-deluxe-switch/</a></li>
+        <li><a href="https://civilization.com/" target="_blank" rel="noopener">Civilization VI:
+            https://civilization.com/</a></li>
+        <li><a href="https://www.ageofempires.com/" target="_blank" rel="noopener">Age of Empires IV:
+            https://www.ageofempires.com/</a></li>
+      </ul>
+      
+    </div>
+  </section>
+
+  <section class="wrap reveal" id="faq">
+    <h2>คำถามที่พบบ่อย</h2>
+    <details>
+      <summary>Gamekub คืออะไร</summary>
+      <p class="muted">เว็บรวมข้อมูลเกม จัดทำเป็นโปรเจกต์การศึกษา ข้อมูลเกมอ้างอิงตามแหล่งที่ระบุไว้ท้ายหน้า</p>
+    </details>
+    <details>
+      <summary>รายการโปรดเก็บไว้ที่ไหน</summary>
+      <p class="muted">เก็บในเบราว์เซอร์ของเครื่องที่คุณใช้</p>
+    </details>
+  </section>
+  <footer>
+    <div class="logo">Game<b>kub</b></div>
+    <p>Student Project © 2026</p>
+  </footer>
+
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="box">
+      <div class="cover" id="mCover"></div>
+      <div class="pad">
+        <h2 id="mTitle"></h2>
+        <div id="mInfo" style="color:var(--orange)"></div>
+        <p id="mDesc"></p><a id="mLink" target="_blank" rel="noopener"
+          style="text-decoration:underline">เว็บไซต์ทางการ</a>
+        <div class="row"><button class="btn primary" onclick="randomGame()">สุ่มเกมอื่น</button><button class="btn"
+            onclick="closeModal()">ปิด</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ★★★ แก้รูปการ์ดเกมตรงนี้ (เปลี่ยนเฉพาะที่อยู่รูปใน ' ') ★★★ */
+    const IMAGES = {
+      eldenring: 'images/eldenring.jpg',   // Elden Ring
+      hades: 'images/hades.jpg',   // Hades
+      hollow: 'images/hollow.jpg',   // Hollow Knight
+      minecraft: 'images/minecraft.jpg',   // Minecraft
+      zelda: 'images/zelda.jpg',   // Zelda
+      forza: 'images/forza.jpg',   // Forza Horizon 5
+      mariokart: 'images/mariokart.jpg',   // Mario Kart 8 Deluxe
+      civ: 'images/civ.jpg',   // Civilization VI
+      aoe: 'images/aoe.jpg',   // Age of Empires IV
+    };
+  </script>
+  <script>
+
+    /* id, ชื่อ, หมวด, อีโมจิ, ปี, วันวางจำหน่าย, ผู้พัฒนา, แพลตฟอร์ม, สี, คำอธิบาย, เว็บทางการ */
+    const games = [
+      ['eldenring', 'Elden Ring', 'Action', '⚔️', 2022, '25 ก.พ. 2022', 'FromSoftware', 'PC, PS4, PS5, Xbox One, Xbox Series, Switch 2', '#6b5518', 'แอ็กชัน RPG โลกเปิดแนวดาร์กแฟนตาซีในดินแดน The Lands Between', 'https://www.eldenring.com/'],
+      ['hades', 'Hades', 'Action', '🔥', 2020, '17 ก.ย. 2020', 'Supergiant Games', 'PC, Mac, Switch, PlayStation, Xbox, iOS', '#8a2b1c', 'แอ็กชันแนวโร้กไลก์ ฝ่าด่านเพื่อหนีออกจากยมโลกในตำนานกรีก', 'https://www.supergiantgames.com/games/hades/'],
+      ['hollow', 'Hollow Knight', 'Adventure', '🪲', 2017, '24 ก.พ. 2017', 'Team Cherry', 'PC, Mac, Linux, Switch, PS4, Xbox One', '#24405c', 'ผจญภัย 2 มิติในอาณาจักรแมลงใต้ดินที่ล่มสลาย', 'https://teamcherry.com.au/'],
+      ['minecraft', 'Minecraft', 'Adventure', '⛏️', 2011, '18 พ.ย. 2011', 'Mojang Studios', 'PC, มือถือ, คอนโซล', '#35631f', 'โลกบล็อกที่ให้สำรวจ เอาตัวรอด และสร้างสิ่งต่าง ๆ ได้อย่างอิสระ', 'https://www.minecraft.net/'],
+      ['zelda', 'Zelda: Tears of the Kingdom', 'Adventure', '🗡️', 2023, '12 พ.ค. 2023', 'Nintendo', 'Switch, Switch 2', '#17604a', 'ออกสำรวจแผ่นดินและหมู่เกาะลอยฟ้าของไฮรูล', 'https://zelda.com/'],
+      ['forza', 'Forza Horizon 5', 'Racing', '🏎️', 2021, '9 พ.ย. 2021', 'Playground Games', 'PC, Xbox One, Xbox Series, PS5', '#8a3b6a', 'เกมแข่งรถโลกเปิดในฉากประเทศเม็กซิโก', 'https://forza.net/'],
+      ['mariokart', 'Mario Kart 8 Deluxe', 'Racing', '🏁', 2017, '28 เม.ย. 2017', 'Nintendo', 'Switch', '#a3261f', 'แข่งโกคาร์ตกับตัวละครจากโลกมาริโอ เล่นด้วยกันได้', 'https://www.nintendo.com/us/store/products/mario-kart-8-deluxe-switch/'],
+      ['civ', 'Civilization VI', 'Strategy', '🏛️', 2016, '21 ต.ค. 2016', 'Firaxis Games', 'PC, Mac, คอนโซล, มือถือ', '#164a5e', 'วางแผนแบบผลัดตา สร้างอารยธรรมข้ามยุคสมัย', 'https://civilization.com/'],
+      ['aoe', 'Age of Empires IV', 'Strategy', '🏰', 2021, '28 ต.ค. 2021', 'Relic Entertainment', 'PC, Xbox, PS5', '#5a4327', 'วางแผนเรียลไทม์ นำอาณาจักรยุคกลางเข้าสู่สมรภูมิ', 'https://www.ageofempires.com/']
+    ].map(a => ({ id: a[0], name: a[1], cat: a[2], emoji: a[3], year: a[4], date: a[5], dev: a[6], platform: a[7], color: a[8], desc: a[9], url: a[10] }));
+
+    const $ = id => document.getElementById(id);
+    let category = 'ทั้งหมด', onlyFav = false, fav = [];
+    try { fav = JSON.parse(localStorage.getItem('gamekub-fav')) || [] } catch (e) { }
+    const art = g => IMAGES[g.id] ? `<img src="${IMAGES[g.id]}" alt="${g.name}" onerror="this.outerHTML='<em>${g.emoji}</em>'">` : `<em>${g.emoji}</em>`;
+
+    function render() {
+      const q = $('search').value.toLowerCase(), s = $('sort').value;
+      const list = games.filter(g => (category === 'ทั้งหมด' || g.cat === category) && (g.name + g.cat).toLowerCase().includes(q) && (!onlyFav || fav.includes(g.id)))
+        .sort((a, b) => s === 'name' ? a.name.localeCompare(b.name) : s === 'old' ? a.year - b.year : b.year - a.year);
+      $('grid').innerHTML = list.map(g => `<article class="card"><div class="cover" style="background:${g.color};cursor:pointer" onclick="if(!event.target.closest('button'))openGame('${g.id}')"><span class="tag">${g.cat}</span><button class="heart ${fav.includes(g.id) ? 'saved' : ''}" onclick="toggleFav('${g.id}')" aria-label="รายการโปรด">${fav.includes(g.id) ? '♥' : '♡'}</button>${art(g)}</div><div class="pad"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span style="color:var(--orange)">ปี ${g.year}</span><button class="btn" onclick="openGame('${g.id}')">รายละเอียด</button></div></div></article>`).join('') || '<p>ไม่พบเกม</p>';
+      $('favBtn').textContent = onlyFav ? 'ดูทุกเกม' : `♥ รายการโปรด (${fav.length})`;
+      document.querySelectorAll('.card').forEach(c => {
+        c.onmousemove = e => { const r = c.getBoundingClientRect(); c.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 10}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 10}deg)` };
+        c.onmouseleave = () => c.style.transform = '';
+      });
+    }
+    function toggleFav(id) {
+      fav = fav.includes(id) ? fav.filter(x => x !== id) : [...fav, id];
+      try { localStorage.setItem('gamekub-fav', JSON.stringify(fav)) } catch (e) { }
+      render();
+    }
+    function showFavorites() { onlyFav = !onlyFav; setCat('ทั้งหมด'); $('games').scrollIntoView() }
+    function setCat(c) {
+      category = c;
+      [...$('filters').children].forEach(b => b.classList.toggle('active', b.textContent === c));
+      render();
+    }
+    function openGame(id) { location.href = id + '.html' }
+    function closeModal() { $('modal').classList.remove('open') }
+    function randomGame() { openGame(games[Math.random() * games.length | 0].id) }
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() });
+
+    ['ทั้งหมด', 'Action', 'Adventure', 'Racing', 'Strategy'].forEach(c => { const b = document.createElement('button'); b.className = 'btn filter'; b.textContent = c; b.onclick = () => { onlyFav = false; setCat(c) }; $('filters').append(b) });
+    setCat('ทั้งหมด');
+    $('ranks').innerHTML = [...games].sort((a, b) => a.year - b.year).map(g => `<button class="rank" onclick="openGame('${g.id}')"><b style="width:70px">${g.year}</b><span>${g.emoji} ${g.name}</span><span>${g.cat}</span></button>`).join('');
+    $('ticker').textContent = games.map(g => `${g.emoji} ${g.name}   ✦   `).join('').repeat(4);
+
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .05 });
+    document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+    document.querySelectorAll('[data-n]').forEach(el => { let n = 0; const t = setInterval(() => { el.textContent = ++n; if (n >= el.dataset.n) clearInterval(t) }, 60) });
+    addEventListener('scroll', () => $('bar').style.width = scrollY / (document.body.scrollHeight - innerHeight) * 100 + '%');
+
+    const cv = $('fx'), cx = cv.getContext('2d');
+    let dots = [];
+    function size() { cv.width = innerWidth; cv.height = innerHeight; dots = Array.from({ length: 60 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, s: Math.random() * 4 + 1, v: Math.random() * .6 + .2 })) }
+    function draw() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      dots.forEach((d, i) => { d.y -= d.v; if (d.y < 0) d.y = cv.height; cx.fillStyle = i % 3 ? '#c8ff3d55' : '#ff7a2966'; cx.fillRect(d.x, d.y, d.s, d.s) });
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) requestAnimationFrame(draw);
+    }
+    addEventListener('resize', size); size(); draw();
+  </script>
+</body>
+
+</html>

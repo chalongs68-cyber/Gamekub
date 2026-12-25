@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Age of Empires IV | Gamekub</title>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Kanit:wght@300;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        body {
+            background: radial-gradient(ellipse at top, #8c2f1b88, #1c130b 65%) fixed #1c130b;
+            color: #f8f6f0;
+            font: 300 17px/1.8 Kanit, sans-serif;
+            overflow-x: hidden
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 22px
+        }
+
+        a {
+            color: #e0a458;
+            text-decoration: none
+        }
+
+        h1,
+        h2 {
+            font-family: 'IM Fell English SC', Kanit, serif;
+            line-height: 1.4;
+            color: #e0a458
+        }
+
+        h1 {
+            font-size: clamp(28px, 7vw, 62px);
+            text-shadow: 0 0 30px #8c2f1b
+        }
+
+        nav {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 12px 22px;
+            background: #000a;
+            position: sticky;
+            top: 0;
+            z-index: 2
+        }
+
+        nav .on {
+            border-bottom: 2px solid #e0a458
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+            animation: up 1s both
+        }
+
+        .shot {
+            height: min(52vw, 430px);
+            border: 2px solid #e0a458;
+            border-radius: 22px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            font-size: 120px;
+            box-shadow: 0 0 50px #8c2f1b99;
+            background: linear-gradient(135deg, #8c2f1b, #1c130b);
+            margin-top: 20px
+        }
+
+        .shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .shot span {
+            animation: bob 3s ease-in-out infinite
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            margin: 16px 0
+        }
+
+        .box {
+            background: #ffffff0f;
+            border: 1px solid #e0a45855;
+            border-radius: 18px;
+            padding: 20px;
+            transition: .3s;
+            animation: up 1s both
+        }
+
+        .box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px #8c2f1b88
+        }
+
+        .btn {
+            display: inline-block;
+            border: 1px solid #e0a458;
+            border-radius: 30px;
+            padding: 8px 20px
+        }
+
+        .btn:hover {
+            background: #e0a458;
+            color: #1c130b
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 24px 0
+        }
+
+        .p {
+            position: fixed;
+            bottom: -30px;
+            color: #e0a458;
+            opacity: .5;
+            pointer-events: none;
+            animation: rise linear infinite
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-110vh) rotate(360deg)
+            }
+        }
+
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+        }
+
+        @keyframes bob {
+            50% {
+                transform: translateY(-16px)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important
+            }
+
+            .p {
+                display: none
+            }
+        }
+
+        .shot {
+            position: relative;
+            cursor: zoom-in;
+            transition: transform .2s
+        }
+
+        .shot>* {
+            grid-area: 1/1;
+            min-width: 0;
+            min-height: 0
+        }
+
+        .shot::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 40%, #ffffff40 50%, transparent 60%);
+            transform: translateX(-100%);
+            animation: shine 4s infinite;
+            pointer-events: none
+        }
+
+        .shot img {
+            position: absolute;
+            inset: 0;
+            animation: zoom 14s ease-in-out infinite alternate
+        }
+
+        @keyframes shine {
+
+            40%,
+            100% {
+                transform: translateX(100%)
+            }
+        }
+
+        @keyframes zoom {
+            to {
+                transform: scale(1.12)
+            }
+        }
+
+        .full {
+            position: fixed;
+            inset: 0;
+            background: #000e;
+            display: grid;
+            place-items: center;
+            z-index: 9;
+            cursor: zoom-out;
+            padding: 20px
+        }
+
+        .full img {
+            max-width: 100%;
+            max-height: 90vh;
+            animation: up .4s
+        }
+    </style>
+</head>
+
+<body>
+    <nav><a href="index.html">🏠 Home</a><a href="eldenring.html">⚔️ Elden Ring</a><a href="hades.html">🔥 Hades</a><a
+            href="hollow.html">🪲 Hollow Knight</a><a href="minecraft.html">⛏️ Minecraft</a><a href="zelda.html">🗡️
+            Zelda: Tears of the Kingdom</a><a href="forza.html">🏎️ Forza Horizon 5</a><a href="mariokart.html">🏁 Mario
+            Kart 8 Deluxe</a><a href="civ.html">🏛️ Civilization VI</a><a href="aoe.html" class=on>🏰 Age of Empires
+            IV</a></nav>
+    <main>
+        <div class="hero">
+            <h1>Age of Empires IV</h1>
+            <p>สร้างประวัติศาสตร์ของคุณเอง</p>
+        </div>
+        <div class="shot" id="shot">
+            <span>🏰</span>
+            <!-- ★★★ แก้รูปตรงนี้: Age of Empires IV (เปลี่ยนเฉพาะข้อความใน src="...") ★★★ -->
+            <img src="images/aoe.jpg" alt="Age of Empires IV" onerror="this.remove()">
+        </div>
+        <div class="grid">
+            <div class="box"><b>หมวด</b><br>Strategy</div>
+            <div class="box"><b>วางจำหน่าย</b><br>28 ต.ค. 2021</div>
+            <div class="box"><b>ผู้พัฒนา</b><br>Relic Entertainment</div>
+            <div class="box"><b>แพลตฟอร์ม</b><br>PC, Xbox, PS5</div>
+        </div>
+        <div class="box">
+            <h2>เรื่องราว</h2>
+            <p>บัญชาอารยธรรมยุคกลาง รวบรวมทรัพยากร สร้างฐาน และเคลื่อนทัพแบบเรียลไทม์</p>
+        </div>
+        <h2 style="margin-top:30px">จุดเด่น</h2>
+        <div class="grid">
+            <div class="box">อารยธรรมแต่ละฝ่ายเล่นต่างกัน</div>
+            <div class="box">แคมเปญอิงประวัติศาสตร์ เช่น สงครามร้อยปี</div>
+            <div class="box">เล่นแข่งหรือร่วมมือแบบออนไลน์</div>
+        </div>
+        <div class="box">
+            <h2>รู้หรือไม่</h2>
+            <p>พัฒนาโดย Relic Entertainment ร่วมกับ World’s Edge</p>
+        </div>
+        <p style="margin-top:20px"><a class="btn" href="https://www.ageofempires.com/" target="_blank"
+                rel="noopener">เว็บไซต์ทางการ</a></p>
+        <div class="row"><a class="btn" href="civ.html">← Civilization VI</a><a class="btn"
+                href="index.html#games">เกมทั้งหมด</a><a class="btn" href="eldenring.html">Elden Ring →</a></div>
+    </main>
+    <script>
+        const shot = document.getElementById('shot');
+        shot.onmousemove = e => { const r = shot.getBoundingClientRect(); shot.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 8}deg)` };
+        shot.onmouseleave = () => shot.style.transform = '';
+        shot.onclick = () => { const i = shot.querySelector('img'); if (!i) return; const d = document.createElement('div'); d.className = 'full'; d.innerHTML = `<img src="${i.src}" alt="">`; d.onclick = () => d.remove(); document.body.append(d) };
+        for (let i = 0; i < 22; i++) { const e = document.createElement('i'); e.className = 'p'; e.textContent = '⚔'; e.style.cssText = `left:${Math.random() * 100}%;font-size:${8 + Math.random() * 16}px;animation-duration:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 12}s`; document.body.append(e) }
+    </script>
+</body>
+
+</html>
